@@ -1,0 +1,1 @@
+import{n as e,t}from"./preload-helper.DI2Hr7T4.js";new e({gallery:`.study-figures`,children:`a`,pswpModule:()=>t(()=>import(`./photoswipe.esm.D8hKJaD8.js`),[]),showHideAnimationType:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`none`:`fade`,secondaryZoomLevel:1,maxZoomLevel:3}).init();
