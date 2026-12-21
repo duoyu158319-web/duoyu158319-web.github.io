@@ -49,3 +49,15 @@
 .stray-meta div{display:grid;align-items:baseline;grid-template-columns:6em 1fr;gap:10px}
 .stray-meta dt{margin:0}
 }
+
+/* Fit the layered artwork to 4:3 project cards. */
+.cover.stray-thumb{background:#f8e8dd}
+.stray-thumb .stray-cover{position:absolute;inset:0;aspect-ratio:auto;pointer-events:none;transition:transform .2s}
+.stray-thumb .stray-cover span{position:absolute;display:block}
+.stray-thumb .map-link img{width:257%;left:-24%;top:-24.6%}
+.stray-thumb .cat-edge,.stray-thumb .cat-front{height:auto}
+.stray-thumb .projects,.stray-thumb .card{top:28%}
+.stray-thumb .profile{top:20%}
+.stray-thumb .cat-front{top:38%}
+.work-link:hover .stray-thumb img{transform:none}
+@media(prefers-reduced-motion:no-preference){.work-link:hover .stray-thumb .stray-cover{transform:scale(1.02)}}
