@@ -1,0 +1,88 @@
+/* The compositions retain the positions of the individual design layers. */
+.cc-study{--cc-blue:#27568c;--cc-wire:#8ca8c4;--cc-tint:#e4ebf2}
+.cc-study .cc-context{grid-template-columns: .93fr 1.3fr;gap:clamp(32px,5vw,74px)}
+.cc-art{display:block;position:relative;width:100%;isolation:isolate}
+.cc-art .cc-network{width:126%;height:104%;left:-13%;top:-1%;object-fit:cover;opacity:.19;mask-image:radial-gradient(ellipse,#000 20%,transparent 70%)}
+.cc-art img,.cc-people{position:absolute;display:block;max-width:none;object-position:center bottom}
+.cc-study .cc-art img{object-fit:fill}
+.cc-study img.cc-network{object-fit:cover}
+.cc-people{overflow:hidden}
+.cc-people img{height:144.97%;width:148.79%;left:-48.79%;top:-32.25%}
+.cc-city{width:min(92%,418px);margin:auto}
+.cc-context h3,.cc-flow h3,.cc-architecture h4,.cc-layer h3{font-size:clamp(18px,1.5vw,21px);letter-spacing:-.025em;line-height:1.25}
+.cc-context h3{margin:22px 0 10px}
+.cc-context ol{padding:0;list-style:none;counter-reset:goal;margin:0}
+.cc-context li{counter-increment:goal;display:grid;grid-template-columns:2.3em auto;font-size:15px;line-height:1.55;padding:8px 0;border-top:1px solid var(--border)}
+.cc-context li::before{content:counter(goal,decimal-leading-zero);font:13px/1.8 var(--font-mono);color:var(--cc-blue)}
+.cc-architecture,.cc-data,.cc-data~.cc-row{border-top:1px solid var(--border);padding-block:clamp(28px,3vw,44px)}
+.cc-study .cc-architecture h2{margin-bottom:20px}
+.cc-architecture p,.cc-data p{font-size:clamp(14px,1.15vw,16px);line-height:1.6;color:#51574f;text-wrap:pretty}
+.cc-layer{display:grid;grid-template-columns:16% 1fr;gap:2%;position:relative;padding:18px 0}
+.cc-layer+.cc-layer{border-top:1px solid var(--border)}
+.cc-layer:last-child{padding-bottom:0}
+.cc-layer h3{color:var(--cc-blue)}
+.cc-layer h4{margin-bottom:6px}
+.cc-layer p{max-width:90ch}
+.cc-choices{display:grid;grid-template-columns:repeat(4,1fr);margin-top:32px;position:relative}
+.cc-choices::before{content:"";position:absolute;left:12.5%;right:12.5%;height:12px;top:-12px;background:linear-gradient(var(--cc-wire),var(--cc-wire)) center / 1px 100% no-repeat;border-bottom:1px solid var(--cc-wire)}
+.cc-choices button{display:flex;flex-direction:column;align-items:center;position:relative;font:500 clamp(15px,1.3vw,18px)/1.25 var(--font-heading);letter-spacing:-.02em;padding:24px 5px 12px;background:transparent;border:0;border-bottom:2px solid transparent;text-wrap:balance}
+.cc-choices button::before{content:"";position:absolute;height:13px;width:1px;top:0;left:50%;background:var(--cc-wire)}
+.cc-illustration{display:flex;align-items:flex-end;justify-content:center;height:clamp(125px,12vw,162px);margin-bottom:14px;width:100%}
+.cc-illustration .cc-art{height:100%;width:auto}
+.cc-study .cc-illustration img{object-fit:contain}
+.cc-study .cc-illustration img[src$="/housing.webp"]{object-fit:cover}
+.cc-study .cc-illustration img[src$="/job-search.webp"]{object-fit:fill}
+.cc-illustration img[src$="/healthcare.webp"]{transform:scale(1.22) translate(6%,-7%)}
+.cc-illustration img[src$="/jobseeker.webp"]{transform:translateX(-9%)}
+.cc-choices button:focus-visible{outline:2px solid var(--cc-blue);outline-offset:-2px}
+.cc-choices button:hover{color:var(--cc-blue)}
+.cc-choices button[aria-selected=true]{color:var(--cc-blue);border-bottom-color:var(--cc-blue)}
+.cc-choices button[aria-selected=true]{background:linear-gradient(transparent 50%,var(--cc-tint))}
+.cc-focus{padding:18px 20px;background:var(--cc-tint);display:grid;align-items:center;grid-template-columns:1fr 2fr;gap:22px}
+.cc-focus h4{font-size:18px;margin:0;color:var(--cc-blue);text-wrap:balance}
+.cc-data>p{max-width:88ch}
+.cc-flow{margin-top:26px;display:grid;grid-template-columns:1fr 10% 1fr 10% 1fr;align-items:start}
+.cc-flow h3{padding-bottom:12px;color:var(--cc-blue)}
+.cc-flow details,.cc-flow li{border-top:1px solid var(--border)}
+.cc-flow summary,.cc-flow li{font-size:15px;line-height:1.4;padding:10px 0}
+.cc-flow summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+.cc-flow summary::-webkit-details-marker{display:none}
+.cc-flow summary::after{content:"+";color:var(--cc-blue);font:18px/1 var(--font-mono)}
+.cc-flow details[open] summary::after{content:"−"}
+.cc-flow details[open] summary,.cc-flow summary:hover{color:var(--cc-blue)}
+.cc-flow details p{font-size:14px;padding-bottom:14px}
+.cc-flow ul{margin:0;padding:0;list-style:none}
+.cc-join{align-self:center;margin:0 12%;position:relative;text-align:center;line-height:1;border-bottom:1px solid var(--cc-blue);padding-bottom:6px}
+.cc-join span{font:12px/1.25 var(--font-mono);color:var(--cc-blue)}
+.cc-join::after,.cc-both::before{content:"";position:absolute;height:6px;width:6px;border:solid var(--cc-blue);border-width:1px 1px 0 0;right:0;bottom:-4px;transform:rotate(45deg)}
+.cc-both::before{left:0;transform:rotate(-135deg)}
+@media(max-width:950px){
+ .cc-layer{grid-template-columns:1fr;gap:10px}
+ .cc-layer h3{font:13px var(--font-mono)}
+ .cc-context li,.cc-flow summary,.cc-flow li{font-size:14px}
+ .cc-focus{gap:14px}
+}
+@media(max-width:850px){
+ .cc-study .cc-context{grid-template-columns:1fr;gap:20px}
+ .cc-city{width:min(70%,330px);order:1}
+}
+@media(max-width:760px){
+ .cc-flow{grid-template-columns:1fr;gap:12px}
+ .cc-join{justify-self:center;margin:0;height:40px;width:1px;border:0;background:var(--cc-blue)}
+ .cc-join span{position:absolute;left:12px;white-space:nowrap;top:12px}
+ .cc-join::after{right:-3px;bottom:0;transform:rotate(135deg)}
+ .cc-both::before{left:-3px;top:0;transform:rotate(-45deg)}
+ .cc-flow li{padding:7px 0}
+}
+@media(max-width:650px){
+ .cc-choices{grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 6px}
+ .cc-choices::before,.cc-choices button::before{display:none}
+ .cc-choices button{padding:10px 4px;font-size:15px}
+ .cc-choices button span:last-child{margin-block:auto}
+ .cc-illustration{height:clamp(82px,25vw,118px);margin-bottom:10px}
+ .cc-focus{grid-template-columns:1fr;gap:6px;padding:16px}
+}
+@media print{
+ .cc-focus[hidden]{display:grid!important}
+ .cc-flow details>p{display:block!important}
+}
