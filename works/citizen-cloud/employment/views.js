@@ -1,5 +1,4 @@
-const employment = document.querySelector('#employment');
-for (const group of employment.querySelectorAll('.emp-options')) {
+for (const group of document.querySelectorAll('.emp .emp-options')) {
   const buttons = group.querySelectorAll('button');
   for (const choice of buttons) {
     choice.addEventListener('click', () => {

@@ -305,7 +305,7 @@ const translations={
 };
 
 // The page and full-screen viewer use the same image. The original PNG remains
-// the fallback until the optional translated version has finished decoding.
+// the fallback until the translated version has finished decoding.
 async function translatedImage(link, original) {
   const {layer,pswpWidth:w,pswpHeight:h}=link.dataset;
   const response=await fetch(original);
@@ -326,41 +326,15 @@ async function translatedImage(link, original) {
   return url;
 }
 
-for(const section of document.querySelectorAll('#employment .emp-intro, #employment .emp-gallery')){
-  const toggle=section.querySelector('input[type=checkbox]');
-  const status=section.querySelector('[role=status]');
-  const items=[...section.querySelectorAll('a[data-layer]')].map(link=>({link,original:link.href}));
-  async function update(item){
-    const {link,original}=item;
-    if(toggle.checked){
-      if(!item.visible)return;
-      try{
-        item.english??=translatedImage(link,original);
-        const url=await item.english;
-        if(!toggle.checked)return;
-        link.href=url;
-      }catch{
-        item.english=null;
-        status.textContent='English labels unavailable. Showing the original image.';
-        return;
-      }
-    }else{
-      link.href=original;
-    }
-    link.querySelector('img').src=link.href;
+
+const observer=new IntersectionObserver(entries=>{
+  for (const {target:link,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    observer.unobserve(link);
+    translatedImage(link,link.href).then(url=>{
+      link.href=url;
+      link.querySelector('img').src=url;
+    }).catch(()=>{ /* Keep the original available if the text layer fails. */ });
   }
-  const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      const item=items.find(item=>item.link===entry.target);
-      observer.unobserve(item.link);
-      item.visible=true;
-      update(item);
-    }
-  },{rootMargin:'650px'});
-  items.forEach(item=>observer.observe(item.link));
-  toggle.addEventListener('change',()=>{
-    status.textContent='';
-    items.forEach(update);
-  });
-}
+},{rootMargin:'650px'});
+document.querySelectorAll('#employment a[data-layer]').forEach(link=>observer.observe(link));

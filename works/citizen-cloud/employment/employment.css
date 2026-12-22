@@ -51,10 +51,7 @@
  .cc-methods div+div{margin-top:24px}
 }
 
-.emp-chart-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-bottom:16px}
-.emp-chart-heading label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-size:14px;color:var(--cc-blue);padding:5px 0}
-.emp-chart-heading input{width:16px;height:16px;accent-color:var(--cc-blue);margin:0}
-.emp-intro .emp-chart-heading{margin:12px 0 0}
+.emp-subhead{margin-bottom:16px}
 .emp-views img{display:block}
 #emp-edit .study-figures{max-width:544px;margin-inline:auto}
 .emp-originals{display:grid;grid-template-columns:minmax(0, .979fr) minmax(0,1.647fr);align-items:center;gap:14px}
@@ -63,4 +60,3 @@
  .emp-originals{grid-template-columns:1fr}
  .emp-originals a:first-child{max-width:355px;margin-inline:auto}
 }
-.emp-chart-heading [role="status"]:empty{display:none}
