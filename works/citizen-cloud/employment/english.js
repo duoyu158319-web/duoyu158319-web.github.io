@@ -173,12 +173,12 @@ function lobby(src,screen) {
 }
 
 // PhotoSwipe and the page share one English SVG per view, including the map.
-// Embed the current site's original WebPs because SVG images cannot load external resources.
+// Embed the current site's original images because SVG images cannot load external resources.
 const links = [...document.querySelectorAll('#employment a[data-layer]')];
 const sources = new Map();
-function source(layer) {
+function source(layer, original) {
   if (!sources.has(layer)) {
-    const url = links.find(link=>link.dataset.layer===layer).dataset.image;
+    const url = original || links.find(link=>link.dataset.layer===layer).dataset.image;
     sources.set(layer, fetch(url).then(async response=>{
       if(!response.ok) throw new Error('Dashboard unavailable');
       const file = await response.blob();
@@ -224,3 +224,67 @@ const observer = new IntersectionObserver(entries=>{
   }
 },{rootMargin:'1200px'});
 observer.observe(document.querySelector('#employment'));
+
+// Show the two original screenshots unless the visitor requests the English labels.
+// These overlays change text only. Both charts, their point markers and tooltips stay in place.
+function profileLabels() {
+  let s=label(42,21,184,29,'Job seeker profiles',19)
+    +label(52,69,80,18,'Age group',13)
+    +label(103,172,61,17,'45–54',14,'#182638')
+    +label(121,193,161,19,'November · Age group · 417',12,'#182638')
+    +label(201,223,134,15,'Age group · November',10,dark)
+    +label(52,250,86,22,'Education',14)
+    +label(201,412,137,18,'Education · November',10,dark)
+    +label(65,444,332,22,'Only registered job seekers with available data are included.',10,dark);
+  ['19–24','25–34','35–44','45–54','55–60'].forEach((range,i)=>{
+    // The original tooltip overlaps the middle ticks.
+    if (i===0) s+=label(76,198,29,13,range,9,panel);
+    if (i>=3) s+=label(78+74.2*i,197,39,15,range,10,panel);
+  });
+  s+=rect(64,384,367,19,dark);
+  ['Primary','Jr. high','High / Voc.','Associate','Bachelor','Graduate'].forEach((v,i)=>{
+    s+=text(91+61.5*i,398,v,10);
+  });
+  return s;
+}
+
+function activityLabels() {
+  return label(573,79,331,43,'Service hub activity',30,'#061426')
+    +label(504,490,84,22,'Events: 7',15,'#223146')
+    +label(705,735,115,26,'Event count',16,'#08182b');
+}
+
+const language = document.querySelector('#emp-chart-language');
+const originals = [...document.querySelectorAll('.emp-originals a')].map((link,index)=>({
+  link, original:link.href, layer:index===0?'age':'events',
+  labels:index===0?profileLabels:activityLabels
+}));
+async function toggleLabels() {
+  const enabled=language.checked;
+  const status=document.querySelector('.emp-chart-heading [role="status"]');
+  status.textContent='';
+  try {
+    if(enabled) {
+      language.disabled=true;
+      await Promise.all(originals.map(async chart=>{
+        if(chart.english) return;
+        const {pswpWidth:w,pswpHeight:h}=chart.link.dataset;
+        const raw=await source(chart.layer,chart.original);
+        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, sans-serif">'
+          +'<image href="'+raw+'" width="'+w+'" height="'+h+'"/>'+chart.labels()+'</svg>';
+        chart.english=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+      }));
+    }
+    for(const {link,original,english} of originals) {
+      link.href=enabled?english:original;
+      link.querySelector('img').src=link.href;
+    }
+  } catch {
+    language.checked=false;
+    status.textContent='English labels could not load. The original charts are still available.';
+  } finally {
+    language.disabled=false;
+  }
+}
+language.checked=false;
+language.addEventListener('change',toggleLabels);
