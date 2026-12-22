@@ -39,8 +39,8 @@ function indicators(filtered) {
   ];
   metrics.forEach(([name,count],i)=>{
     const y=433+i*30;
-    s+=rect(110,y,378,16,panel)+text(117,y+13,name,13,white,500,'start')
-      +text(470,y+13,count,13,'#a3e9ff',700,'end');
+    s+=rect(113,y,299,16,panel)+text(117,y+13,name,13,white,500,'start')
+      +(count?label(442,y,19,16,i===4?'org.':'',10):'');
   });
   s+=title(105,609,316,'Job seeker profiles')
     +label(112,653,96,19,'Age group',14)
@@ -60,22 +60,25 @@ function services(layer) {
   let s=title(1476,96,184,'Service resources')+label(1660,98,162,25,'Hub activity',13,'#254472');
   ['Service hubs','Talent housing','Business parks'].forEach((v,i)=>{
     const active = (i===0 && !housing)||(i===1 && layer==='housing');
-    const bg=active?'#2676c4':'#304769';
-    s+=rect(1477+123*i,142,114,34,bg,12)+text(1534+123*i,164,v,14,white,600);
+    const bg=active?'#4fa8fd':'#6c788b';
+    s+=label(1480+123*i,148,108,23,v,13,bg,active?white:dark);
   });
-  const x=housing?1503:1465, y=housing?208:182, w=housing?332:370, split=housing?166:229;
-  const rows=housing ? [['Tianjian Binjiang Tiandi','Talent apartments'],['Jingbo','Talent apartments'],['Nanshe','Talent apartments']]
-    : [['Nanfeng Employment Hub',filtered?6:40],['Linyi No. 6 Hub',12],['Liuli No. 3 Hub',11]];
-  const count=filtered?1:3;
-  s+=rect(x,y,w,55,'#304d86')+rect(x,y+55,w,filtered?47:housing?155:170,'#11284b');
-  s+=text(x+12,y+33,housing?'Property':'Hub',16,white,700,'start')
-    +text(x+split+12,y+33,housing?'Facility type':'Events',16,white,700,'start');
-  for(let i=0;i<count;i++){
-    s+=text(x+12,y+82+46*i,rows[i][0],housing?12.6:15,white,500,'start')
-      +text(x+split+12,y+82+46*i,rows[i][1],15,white,500,'start')
-      +rect(x,y+100+i*46,w,1,'#335177');
+  const rows=housing ? ['Tianjian Binjiang Tiandi','Jingbo','Nanshe']
+    : ['Nanfeng Employment Hub','Linyi No. 6 Hub','Liuli No. 3 Hub'];
+  const head='#324d85',cell='#132746';
+  if(housing){
+    s+=label(1526,218,69,32,'Property',14,head)+label(1685,218,93,32,'Facility type',14,head);
+    rows.forEach((name,i)=>{
+      s+=label(1507,270+45*i,155,28,name,13,cell)
+        +label(1685,270+45*i,133,28,'Talent apartments',13,cell);
+    });
+    return s+rect(1512,410,140,7,cell)+rect(1710,410,80,7,cell);
   }
-  return s+rect(x+split,y,1,filtered?101:housing?210:225,'#395681');
+  s+=label(1473,192,39,31,'Hub',15,head)+label(filtered?1740:1732,192,68,31,'Events',15,head);
+  s+=label(1473,245,166,28,rows[0],13,cell);
+  if(!filtered) s+=label(1473,286,166,49,rows[1],14,cell)+label(1473,350,166,27,rows[2],14,cell)
+    +rect(1473,395,166,10,cell);
+  return s;
 }
 
 function industries(layer) {
@@ -97,17 +100,13 @@ function industries(layer) {
     const y=615+18*i;
     s+=rect(1556,y,277,12,'#102748')+text(1560,y+10,sectors[id],11.8,white,500,'start');
   });
-  s+=title(1500,805,280,'Highlights')+rect(1503,859,338,60,'#304d86')
-    +rect(1503,919,294,114,'#102747');
-  [['News',1568],['Date',1675],['Type',1756],['View',1819]].forEach(([v,x])=>{
-    s+=text(x,894,v,14,white,700);
-  });
-  [1634,1715,1797].forEach(x=>{s+=rect(x,859,1,174,'#3d5676')});
-  ['Bimo AI won a','Rising Star award','at the 2nd Chuangling','Pudong Innovation','& Entrepreneurship','Competition.'].forEach((v,i)=>{
-    s+=text(1568,937+17*i,v,12);
-  });
-  return s+text(1675,974,'July',14)+text(1675,993,'2024',14)
-    +text(1756,974,'Company',13)+text(1756,993,'awards',13);
+  const head='#324d85';
+  return s+title(1500,805,166,'Highlights')
+    +label(1510,864,64,45,'News',14,head)+label(1645,864,36,45,'Date',14,head)
+    +label(1721,864,44,45,'Type',14,head)+label(1800,864,37,45,'View',13,head)
+    +rect(1510,926,119,106,panel)
+    +['Bimo AI won a','Rising Star award','at the 2nd Chuangling','Pudong Innovation','& Entrepreneurship','Competition.'].map((v,i)=>text(1569,940+17*i,v,11)).join('')
+    +label(1641,962,64,44,'Jul 2024',13)+label(1721,962,70,44,'Awards',13);
 }
 
 // Map positions are local to the map, keeping streets aligned between all four layers.
@@ -160,73 +159,6 @@ function mapLabels(layer) {
 const gradients = '<defs><linearGradient id="heading" x2="0" y2="1"><stop stop-color="#1c3c85"/><stop offset="1" stop-color="#2258ad"/></linearGradient>'
   +'<linearGradient id="band"><stop stop-color="#15416e"/><stop offset="1" stop-color="#0c213e"/></linearGradient></defs>';
 
-function dashboard(src,layer) {
-  return '<image href="'+src+'" width="1919" height="1079"/>'
-    +header()+indicators(layer==='area')+services(layer)+industries(layer)+mapLabels(layer);
-}
-
-function lobby(src,screen) {
-  return '<image href="'+src+'" width="1024" height="576"/>'
-    +'<svg x="291" y="126" width="485" height="210" viewBox="0 0 1919 1079" preserveAspectRatio="none">'+dashboard(screen,'housing')+'</svg>'
-    +'<g transform="translate(856 227) skewY(-19)">'+label(0,0,37,15,'Services',6,'#292631','#f8b38c')+'</g>'
-    +'<g transform="translate(925 200) skewY(-18)">'+label(0,0,56,19,'Employment',7,'#292631','#f8b38c')+'</g>';
-}
-
-// PhotoSwipe and the page share one English SVG per view, including the map.
-// Embed the current site's original images because SVG images cannot load external resources.
-const links = [...document.querySelectorAll('#employment a[data-layer]')];
-const sources = new Map();
-function source(layer, original) {
-  if (!sources.has(layer)) {
-    const url = original || links.find(link=>link.dataset.layer===layer).dataset.image;
-    sources.set(layer, fetch(url).then(async response=>{
-      if(!response.ok) throw new Error('Dashboard unavailable');
-      const file = await response.blob();
-      return new Promise((resolve,reject)=>{
-        const reader = new FileReader();
-        reader.onload = ()=>resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }).catch(error=>{
-      sources.delete(layer);
-      throw error;
-    }));
-  }
-  return sources.get(layer);
-}
-
-async function render(link) {
-  const {layer,pswpWidth:w,pswpHeight:h} = link.dataset;
-  const img = link.querySelector('img');
-  const src = await source(layer);
-  const view = layer==='lobby' ? lobby(src,await source('housing')) : dashboard(src,layer);
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, sans-serif">'
-    +gradients+view+'</svg>';
-  const url = URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-  img.src = url;
-  link.href = url;
-}
-
-function load(link) {
-  render(link).catch(()=>{
-    const retry = document.createElement('button');
-    retry.textContent = 'Reload image';
-    retry.type = 'button';
-    retry.onclick = ()=>{ retry.remove(); load(link); };
-    link.after(retry);
-  });
-}
-const observer = new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting)) {
-    observer.disconnect();
-    links.forEach(load);
-  }
-},{rootMargin:'1200px'});
-observer.observe(document.querySelector('#employment'));
-
-// Show the two original screenshots unless the visitor requests the English labels.
-// These overlays change text only. Both charts, their point markers and tooltips stay in place.
 function profileLabels() {
   let s=label(42,21,184,29,'Job seeker profiles',19)
     +label(52,69,80,18,'Age group',13)
@@ -254,37 +186,181 @@ function activityLabels() {
     +label(705,735,115,26,'Event count',16,'#08182b');
 }
 
-const language = document.querySelector('#emp-chart-language');
-const originals = [...document.querySelectorAll('.emp-originals a')].map((link,index)=>({
-  link, original:link.href, layer:index===0?'age':'events',
-  labels:index===0?profileLabels:activityLabels
-}));
-async function toggleLabels() {
-  const enabled=language.checked;
-  const status=document.querySelector('.emp-chart-heading [role="status"]');
-  status.textContent='';
-  try {
-    if(enabled) {
-      language.disabled=true;
-      await Promise.all(originals.map(async chart=>{
-        if(chart.english) return;
-        const {pswpWidth:w,pswpHeight:h}=chart.link.dataset;
-        const raw=await source(chart.layer,chart.original);
-        const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, sans-serif">'
-          +'<image href="'+raw+'" width="'+w+'" height="'+h+'"/>'+chart.labels()+'</svg>';
-        chart.english=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-      }));
-    }
-    for(const {link,original,english} of originals) {
-      link.href=enabled?english:original;
-      link.querySelector('img').src=link.href;
-    }
-  } catch {
-    language.checked=false;
-    status.textContent='English labels could not load. The original charts are still available.';
-  } finally {
-    language.disabled=false;
-  }
+function dashboard(layer) {
+  return header()+indicators(layer==='area')+services(layer)+industries(layer)+mapLabels(layer);
 }
-language.checked=false;
-language.addEventListener('change',toggleLabels);
+
+function lobby() {
+  return '<svg x="291" y="126" width="485" height="210" viewBox="0 0 1919 1079" preserveAspectRatio="none">'+header()+indicators(false)+services('housing')+industries('housing')+'</svg>';
+}
+
+function workshop() {
+  const bg='#081527';
+  let s=label(515,26,890,24,'Nanmatou Employment Assistance Month · Coffee tasting.jpg',16,'#000')
+    +label(275,95,846,44,'Nanmatou Employment Assistance Month · Nanfeng Employment Hub',24,bg,'#b9e2ff')
+    +label(278,149,1042,42,'15-minute employment services · Coffee tasting workshop',28,bg)
+    +label(842,232,110,35,'Photos',23,'#183457');
+  ['Venue','Time','Attendance'].forEach((name,i)=>{
+    s+=label(270,[232,383,535][i],156,32,name,22,'#153459');
+  });
+  return s+label(267,281,335,33,'1F, Building 5, 3601 Dongfang Road',18,bg)
+    +label(267,442,335,34,'January 5, 2025 · 3:30–4:30 pm',18,bg)
+    +label(267,590,101,35,'12 people',18,bg);
+}
+function hubEvents() {
+  let s=label(43,20,180,31,'Service resources',18)
+    +label(228,27,63,17,'Activity',11,'#697990',dark)
+    +label(47,73,104,23,'Service hubs',14,'#4fa8fd')
+    +label(172,73,101,23,'Talent housing',13,'#6c788b',dark)
+    +label(294,73,103,23,'Business parks',13,'#6c788b',dark);
+  [[38,52,'Event'],[197,43,'Venue'],[273,35,'Count'],[334,45,'Date']].forEach(([x,w,v])=>{
+    s+=label(x,115,w,47,v,12,'#324d85');
+  });
+  const bg='#162948';
+  return s+label(39,179,143,99,'Decoupage workshop',13,bg)
+    +rect(197,176,69,104,bg)
+    +['1F, Bldg 5','3601','Dongfang','Road'].map((v,i)=>text(231,197+i*20,v,12)).join('')
+    +label(335,202,65,48,'1 Dec 2025',11,bg)
+    +label(69,316,267,34,'Hub  ›  Nanfeng Employment Hub',15);
+}
+
+// Only the lettering is translated. The images carry all original icons, values and plots.
+const ink='#192b48', blue='#2764f3', pale='#f7f8fa', paper='#fff';
+function field(x,y,w,h,v,size=13,bg=paper,fg=ink) {
+  return label(x,y,w,h,v,size,bg,fg,500);
+}
+function adminHeader(active) {
+  let s=label(12,10,510,43,'Nanmatou Employment Services',28,'#766df6')
+    +field(1683,19,85,26,'Jobs map')+field(1808,19,87,26,'Home');
+  ['Employment records','Job seekers','Service resources','Subsidies','Applications','Payments','Analysis'].forEach((v,i)=>{
+    const x=i===0||i===3?36:60;
+    s+=field(x,77+i*45.5,154,28,v,14,i===active?'#e9e8f8':pale,i===active?'#5949eb':ink);
+  });
+  return s;
+}
+function statistics() {
+  let s=adminHeader(6)+field(339,77,210,38,'Subsidy statistics',21);
+  ['Applications','Total amount','Subsidy types','Average amount'].forEach((v,i)=>{
+    s+=field([382,767,1157,1540][i],187,153,36,v,18);
+  });
+  s+=field(342,422,180,35,'Subsidy types',20)+field(797,422,185,35,'Review decisions',20)
+    +field(1441,422,205,35,'By neighborhood',20);
+  [[544,546,82,'Job training'],[408,677,78,'Qihang'],[602,823,89,'Job support'],[669,610,95,'Youth internship'],[692,672,55,'Other']].forEach(([x,y,w,v])=>{
+    s+=field(x-w/2,y-7,w,14,v,11);
+  });
+  [[410,76,'Job support'],[510,75,'Qihang'],[596,53,'Training'],[1086,95,'Review status'],[1638,106,'Neighborhood']].forEach(([x,w,v])=>{
+    s+=field(x,878,w,19,v,11);
+  });
+  [[975,'No'],[1261,'Yes'],[1503,'Liuli No. 1'],[1630,'Shangnan Garden'],[1755,'Linyi No. 1']].forEach(([x,v])=>{
+    s+=field(x-55,855,110,17,v,11);
+  });
+  return s;
+}
+
+function quickEdit() {
+  let s=field(96,121,34,25,'No')+field(96,161,32,26,'Yes')+field(96,194,32,24,'No',13,paper,blue)
+    +field(0,128,53,19,'Local',12,blue,paper);
+  for(const y of [-14,51,116,181,246]){
+    s+=field(407,y,y===116?66:55,20,y===116?'Declined':'Approved',11,y===116?'#fa3d3d':'#31bf02',paper)
+      +field(528,y-2,16,44,'…',12,paper,blue);
+  }
+  for(const y of [-6,59,254]){
+    s+=field(115,y,57,23,'Shanghai…',10)+field(192,y,58,23,'Shanghai…',10)
+      +field(270,y,55,23,y===59?'Public jobs':'1,000 jobs',10);
+  }
+  return s;
+}
+
+function eventList() {
+  let s=adminHeader(2)+field(307,73,252,40,'Service resources',22,paper,'#6559ff');
+  [[309,77,'Hubs'],[410,83,'Projects'],[514,59,'Firms']].forEach(([x,w,v],i)=>{
+    s+=field(x,118,w,30,v,14,paper,i?ink:blue);
+  });
+  s+=field(331,169,84,26,'Filters',13,pale)+field(1767,268,45,25,'Cancel',12)
+    +field(1828,268,47,25,'Search',12,blue,paper)
+    +field(398,331,49,27,'Add',13,blue,paper)+field(463,331,77,27,'Delete',12,pale,'#929cae');
+  [[347,'Event name'],[746,'Venue'],[1155,'Service hub'],[1521,'Start date'],[1678,'End date']].forEach(([x,v])=>{
+    s+=field(x,217,135,22,v,14,x===1155?pale:paper,'#8995aa');
+  });
+  const headings=[[377,'Event'],[1009,'Service hub'],[1182,'Venue'],[1317,'Date'],[1450,'People'],[1525,'Notes'],[1687,'Photos'],[1761,'Actions'],[1875]];
+  headings.slice(0,-1).forEach(([x,v],i)=>{s+=field(x,379,headings[i+1][0]-x-1,29,v,12,pale)});
+  const items=['Fan painting workshop','Year of the Dragon start-up fair','Lei Feng Day skills workshop','Herbal sachet workshop','New Year skills training','Career guidance','Job search workshop','Re-employment and career assessment','Red Cross first aid training','Occupational health workshop'];
+  items.forEach((v,i)=>{
+    const y=447+65*i, n=i<4?0:i<9?1:2;
+    s+=rect(379,y-23,617,46,paper)+text(384,y+4,v,13,ink,500,'start')
+      +field(1008,y-22,163,44,['Dongfang City Garden Hub','Linyi No. 6 Hub','Liuli No. 3 Hub'][n],12)
+      +field(1181,y-16,127,32,['1881 Dongfang Rd','167, Ln 181 Linyi Rd','58, Ln 99 Qiheng Rd'][n],11.5)
+      +field(1525,y-22,150,44,'15-minute service network',11)
+      +field(1687,y-15,58,30,'View',12,paper,blue);
+    s+=field(1762,y-24,37,23,'Edit',11,paper,blue)+field(1800,y-24,37,23,'View',11,paper,blue)
+      +field(1762,y,42,24,'Delete',11,paper,'#ed3748');
+  });
+  return s;
+}
+
+const translations={
+  lobby,stations:dashboard,area:dashboard,housing:dashboard,density:dashboard,
+  'age-education':profileLabels,'hub-activity':activityLabels,'hub-events':hubEvents,
+  workshop,subsidies:statistics,'quick-edit':quickEdit,'event-list':eventList
+};
+
+// The page and full-screen viewer use the same image. The original PNG remains
+// the fallback until the optional translated version has finished decoding.
+async function translatedImage(link, original) {
+  const {layer,pswpWidth:w,pswpHeight:h}=link.dataset;
+  const response=await fetch(original);
+  if(!response.ok)throw new Error('Image unavailable');
+  const file=await response.blob();
+  const raw=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="Arial, sans-serif">'
+    +gradients+'<image href="'+raw+'" width="'+w+'" height="'+h+'"/>'+translations[layer](layer)+'</svg>';
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  const preview=new Image();
+  preview.src=url;
+  await preview.decode();
+  return url;
+}
+
+for(const section of document.querySelectorAll('#employment .emp-intro, #employment .emp-gallery')){
+  const toggle=section.querySelector('input[type=checkbox]');
+  const status=section.querySelector('[role=status]');
+  const items=[...section.querySelectorAll('a[data-layer]')].map(link=>({link,original:link.href}));
+  async function update(item){
+    const {link,original}=item;
+    if(toggle.checked){
+      if(!item.visible)return;
+      try{
+        item.english??=translatedImage(link,original);
+        const url=await item.english;
+        if(!toggle.checked)return;
+        link.href=url;
+      }catch{
+        item.english=null;
+        status.textContent='English labels unavailable. Showing the original image.';
+        return;
+      }
+    }else{
+      link.href=original;
+    }
+    link.querySelector('img').src=link.href;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const item=items.find(item=>item.link===entry.target);
+      observer.unobserve(item.link);
+      item.visible=true;
+      update(item);
+    }
+  },{rootMargin:'650px'});
+  items.forEach(item=>observer.observe(item.link));
+  toggle.addEventListener('change',()=>{
+    status.textContent='';
+    items.forEach(update);
+  });
+}

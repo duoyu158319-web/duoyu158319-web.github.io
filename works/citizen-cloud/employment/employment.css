@@ -12,9 +12,8 @@
 .emp .study-figures img{width:100%;height:auto}
 .emp-pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
 .emp-path{display:grid;grid-template-columns:1fr 10% 1fr;gap:3%;align-items:center;margin-bottom:18px}
-.emp-path img{aspect-ratio:1.35;height:auto;object-fit:cover;mix-blend-mode:multiply}
-.emp-path img[src$="/review.webp"]{object-position:center 12%}
-.emp-path img[src$="/people.webp"]{object-position:center 37%}
+.emp-path.study-figures a{min-width:0}
+.emp-path.study-figures img{display:block;aspect-ratio:1/1;object-fit:contain}
 .emp-path span{position:relative;border-bottom:1px solid var(--cc-blue)}
 .emp-path span::after{content:"";position:absolute;right:0;bottom:-4px;width:6px;height:6px;border:solid var(--cc-blue);border-width:1px 1px 0 0;transform:rotate(45deg)}
 .emp-pairs p,.cc-methods p{margin-top:8px;font-size:15px}
@@ -31,37 +30,14 @@
 .emp-views figcaption{font:15px/1.6 var(--font-body);color:#51574f;letter-spacing:normal;margin-top:14px;text-wrap:pretty}
 .emp-admin>h3{margin-bottom:10px}
 .emp-admin>p{max-width:84ch;margin-bottom:22px}
-.emp-console{display:grid;grid-template-columns:minmax(180px,21%) minmax(0,1fr);background:#eeedf6;border-top:3px solid #776bc8}
-.emp-console .emp-options{align-content:start}
-.emp-console button{font-size:16px;padding:15px 18px;border-color:#dcdbe6}
-.emp-console button[aria-pressed=true]{background:#dfddf2;color:#483896;box-shadow:inset 3px 0 #675cb9}
-.emp-panels{padding:clamp(18px,2.2vw,32px);background:#fbfbfe;min-height:300px}
-.emp-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.emp-tools label{font-size:14px;color:#525464}
-.emp select{color:#453b85;background:white;border:1px solid #cac9dd;font:14px var(--font-body);padding:6px 8px;cursor:pointer;border-radius:3px}
-.emp-tools select{margin-left:6px}
-.emp table{margin-top:18px;width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
-.emp th,.emp td{font-weight:400;padding:11px 10px;text-align:left;border-bottom:1px solid #e4e3ef}
-.emp th{background:#eeedf6;font-size:13px;color:#505269}
-.emp-panels p{font-size:13px;margin-top:12px}
-.emp-breakdown{display:flex;align-items:center;justify-content:space-around;gap:28px;margin-top:18px}
-.emp-ring{position:relative;width:clamp(140px,14vw,188px);aspect-ratio:1;display:grid;align-content:center;text-align:center;font-size:13px;flex:none}
-.emp-ring strong{font:500 28px/1.1 var(--font-heading)}
-.emp-ring::after{content:"";position:absolute;inset:0;border-radius:50%;mask:radial-gradient(closest-side,transparent 76%,black 77%);background:conic-gradient(#6154c3 40.2%,#8065d5 40.2% 65.69%,#a576c1 65.69% 86.28%,#ab69a1 86.28% 98.04%,#545e87 98.04%)}
-.emp-breakdown dl{margin:0}
-.emp-breakdown dl div{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:5px 0}
-.emp-breakdown dt,.emp-breakdown dd{font:14px/1.4 var(--font-body);margin:0}
-.emp-breakdown dt::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--swatch);margin-right:10px}
 .cc-methods{align-items:start}
 @media(max-width:970px){
  .emp-options button{font-size:15px;padding:11px 8px}
  .emp-explorer{grid-template-columns:minmax(0,1fr) 205px}
- .emp-console{grid-template-columns:1fr}
- .emp-console .emp-options{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:800px){
  .emp-intro,.emp-explorer{grid-template-columns:1fr;gap:16px}
- .emp-intro figure{max-width:540px;justify-self:center;order:1}
+ .emp-intro figure{width:100%;max-width:540px;justify-self:center;order:1}
  .emp-pairs{grid-template-columns:1fr}
  .emp-pairs article{display:grid;column-gap:24px;grid-template-columns:40% 1fr;align-content:center}
  .emp-path{grid-area:1/1/3/2;margin-bottom:0}
@@ -70,34 +46,19 @@
 }
 @media(max-width:620px){
  .emp-pairs article,.cc-methods{display:block}
- .emp-path{max-width:370px;margin:0 auto 12px}
- .emp-gallery .emp-options,.emp-console .emp-options{grid-template-columns:repeat(2,1fr)}
- .emp-panels{padding:14px 10px}
- .emp table{font-size:12px;table-layout:fixed;overflow-wrap:anywhere}
- .emp th,.emp td{padding:9px 4px;font-size:12px}
- .emp #emp-profiles th:first-child,.emp #emp-applications th:first-child{width:15%}
- .emp #emp-profiles th:nth-child(2){width:32%}
- .emp #emp-stations th:last-child{width:26%}
- .emp td select{font-size:13px;padding:5px 1px;max-width:100%}
- .emp-breakdown{flex-direction:column;gap:15px}
- .emp-breakdown dt,.emp-breakdown dd{font-size:13px}
+ .emp-path{width:100%;max-width:370px;margin:0 auto 12px}
+ .emp-gallery .emp-options{grid-template-columns:repeat(2,1fr)}
  .cc-methods div+div{margin-top:24px}
 }
 
-.emp-events{background:#0e223b;color:#edf6ff;padding:clamp(16px,2.4vw,34px);--line:#314b66}
-.emp-events p{color:#accae6;margin:6px 0 22px;font-size:14px}
-.emp-events details{border-top:1px solid var(--line)}
-.emp-events summary{cursor:pointer;padding:13px 0;font:500 16px var(--font-heading);color:#adceff}
-.emp-events summary:focus-visible{outline-color:#adceff}
-.emp-events dl{margin:0 0 14px}
-.emp-events dl div{display:flex;justify-content:space-between;padding:7px 0;gap:4px}
-.emp-events dt,.emp-events dd{font:14px/1.5 var(--font-body);margin:0}
-.emp-events dd{text-align:right}
-.emp [data-layer] img:not([src]){visibility:hidden}
 .emp-chart-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-bottom:16px}
 .emp-chart-heading label{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-size:14px;color:var(--cc-blue);padding:5px 0}
 .emp-chart-heading input{width:16px;height:16px;accent-color:var(--cc-blue);margin:0}
+.emp-intro .emp-chart-heading{margin:12px 0 0}
+.emp-views img{display:block}
+#emp-edit .study-figures{max-width:544px;margin-inline:auto}
 .emp-originals{display:grid;grid-template-columns:minmax(0, .979fr) minmax(0,1.647fr);align-items:center;gap:14px}
+.emp-events{grid-template-columns:minmax(0,1.125fr) minmax(0,1.779fr)}
 @media(max-width:620px){
  .emp-originals{grid-template-columns:1fr}
  .emp-originals a:first-child{max-width:355px;margin-inline:auto}

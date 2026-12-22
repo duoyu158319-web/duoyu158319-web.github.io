@@ -11,19 +11,3 @@ for (const group of employment.querySelectorAll('.emp-options')) {
     });
   }
 }
-
-function updateTable(select) {
-  const filter = select.dataset.filter;
-  if (filter) {
-    for (const row of select.closest('.emp-tools').nextElementSibling.tBodies[0].rows) {
-      row.hidden = Boolean(select.value && row.dataset[filter] !== select.value);
-    }
-  } else {
-    select.closest('tr').lastElementChild.textContent = select.value === 'Yes' ? 'Approved' : 'Declined';
-  }
-}
-
-for (const select of employment.querySelectorAll('select')) {
-  updateTable(select);
-  select.addEventListener('change', () => updateTable(select));
-}
