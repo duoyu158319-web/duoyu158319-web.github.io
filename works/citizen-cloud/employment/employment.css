@@ -29,15 +29,6 @@
 .emp-display a{position:relative;container-type:inline-size}
 .emp-display img{display:block}
 .emp-views figcaption{font:15px/1.6 var(--font-body);color:#51574f;letter-spacing:normal;margin-top:14px;text-wrap:pretty}
-.emp-key b{position:absolute;display:block;background:linear-gradient(100deg,#153458,#102849);color:#e7f5ff;font:600 1.42cqw/1.42 var(--font-heading);letter-spacing:0;left:5%;width:20.5%;padding-left:.6cqw}
-.emp-key b:first-child{left:35%;top:.5%;width:30%;text-align:center;background:#164493;font-size:1.62cqw}
-.emp-key b:nth-child(2){top:36%}
-.emp-key b:nth-child(3){top:57%}
-.emp-key b:nth-child(n+4){left:77%;width:18.5%}
-.emp-key b:nth-child(4){top:9%}
-.emp-key b:nth-child(5){top:42.5%}
-.emp-key b:nth-child(6){top:74.6%}
-.emp-key b:nth-child(7){top:13.3%;left:15%;width:10%;font-size:1.08cqw}
 .emp-admin>h3{margin-bottom:10px}
 .emp-admin>p{max-width:84ch;margin-bottom:22px}
 .emp-console{display:grid;grid-template-columns:minmax(180px,21%) minmax(0,1fr);background:#eeedf6;border-top:3px solid #776bc8}
@@ -115,3 +106,4 @@
 .emp-education dl{margin:0 0 10px}
 .emp-education div{display:flex;justify-content:space-between;gap:10px}
 .emp-education dt,.emp-education dd{margin:0;font-size:14px}
+.emp [data-layer] img:not([src]){visibility:hidden}
