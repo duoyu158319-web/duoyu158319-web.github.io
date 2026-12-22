@@ -32,7 +32,8 @@
 .cc-study .cc-illustration img{object-fit:contain}
 .cc-study .cc-illustration img[src$="/housing.webp"]{object-fit:cover}
 .cc-study .cc-illustration img[src$="/job-search.webp"]{object-fit:fill}
-.cc-illustration img[src$="/healthcare.webp"]{transform:scale(1.22) translate(6%,-7%)}
+/* The exported cutouts rely on the proportions of their design frames. */
+#choose-assistance .cc-art img{object-fit:fill}
 .cc-illustration img[src$="/jobseeker.webp"]{transform:translateX(-9%)}
 .cc-choices button:focus-visible{outline:2px solid var(--cc-blue);outline-offset:-2px}
 .cc-choices button:hover{color:var(--cc-blue)}
