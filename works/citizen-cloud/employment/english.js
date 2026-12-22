@@ -190,10 +190,6 @@ function dashboard(layer) {
   return header()+indicators(layer==='area')+services(layer)+industries(layer)+mapLabels(layer);
 }
 
-function lobby() {
-  return '<svg x="291" y="126" width="485" height="210" viewBox="0 0 1919 1079" preserveAspectRatio="none">'+header()+indicators(false)+services('housing')+industries('housing')+'</svg>';
-}
-
 function workshop() {
   const bg='#081527';
   let s=label(515,26,890,24,'Nanmatou Employment Assistance Month · Coffee tasting.jpg',16,'#000')
@@ -299,7 +295,7 @@ function eventList() {
 }
 
 const translations={
-  lobby,stations:dashboard,area:dashboard,housing:dashboard,density:dashboard,
+  stations:dashboard,area:dashboard,housing:dashboard,density:dashboard,
   'age-education':profileLabels,'hub-activity':activityLabels,'hub-events':hubEvents,
   workshop,subsidies:statistics,'quick-edit':quickEdit,'event-list':eventList
 };
