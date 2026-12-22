@@ -7,18 +7,22 @@
 .tb .emp-options button{padding:11px 12px;font-size:16px}
 .tb h3{margin:10px 0}
 .tb .tb-side p{font-size:15px;line-height:1.55}
-.tb-art{position:relative;width:min(232px,84%);aspect-ratio:1.64;margin:0 auto 22px}
-.tb-art img{display:block;position:absolute;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.tb-urban img:nth-child(1){width:46%;right:-2%;top:-3%}
-.tb-urban img:nth-child(2){width:36%;right:8%;bottom:24%}
-.tb-urban img:nth-child(3){width:15%;right:13%;bottom:6%}
-.tb-urban img:nth-child(4){width:26%;left:4%;top:3%}
-.tb-urban img:nth-child(5){width:33%;left:2%;bottom:8%}
-.tb-urban img:last-child{width:75%;left:12%;bottom:0}
-.tb-housing img:first-child{width:86%;height:100%;object-fit:cover;left:5%;top:0}
-.tb-housing img:last-child{height:114%;max-height:none;right:1%;bottom:0}
-.tb-office img:first-child{height:94%;bottom:0;left:4%}
-.tb-office img:last-child{height:110%;max-height:none;right:5%;bottom:0}
+.tb-art{position:relative;width:min(220px,84%);margin:0 auto 22px;overflow:hidden}
+.tb-art img{display:block;position:absolute;max-width:none;max-height:none;object-fit:fill}
+/* The exported portrait textures are square. Position each layer in its original Figma frame. */
+.tb-urban{aspect-ratio:829/613}
+.tb-urban img:nth-child(1){width:43.67%;height:88.58%;left:56.33%;top:0}
+.tb-urban img:nth-child(2){width:40.05%;height:54.16%;left:45.96%;top:31%}
+.tb-urban img:nth-child(3){width:19.90%;height:35.89%;left:69.48%;top:58.89%}
+.tb-urban img:nth-child(4){width:40.66%;height:54.99%;left:0;top:12.91%;transform:scaleX(-1);clip-path:inset(1.44% 0 59.1% 43.93%)}
+.tb-urban img:nth-child(5){width:44.27%;height:59.87%;left:2.05%;top:39.80%}
+.tb-urban img:last-child{width:48.37%;height:92.50%;left:22.32%;bottom:0}
+.tb-housing{aspect-ratio:727/542}
+.tb-housing img:first-child{width:92.3%;height:96.68%;left:0;bottom:0}
+.tb-housing img:last-child{width:91.20%;height:100%;right:0;bottom:0}
+.tb-office{aspect-ratio:703/494}
+.tb-office img:first-child{width:105.25%;height:100%;bottom:0;left:-10.71%;clip-path:inset(0 11% 0 10.17%)}
+.tb-office img:last-child{width:82.93%;height:84.21%;right:0;bottom:0}
 .tb .tb-audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,46px);align-items:center}
 .tb .tb-audit[hidden]{display:none}
 .tb-audit h4{margin-bottom:18px}
