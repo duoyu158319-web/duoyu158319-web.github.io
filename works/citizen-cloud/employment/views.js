@@ -1,3 +1,8 @@
+// Reuse embedded screenshots in PhotoSwipe without a second network request.
+for (const image of document.querySelectorAll('.emp .study-figures a > img[src^="data:image/"]')) {
+  image.parentElement.dataset.pswpSrc = image.src;
+}
+
 for (const group of document.querySelectorAll('.emp .emp-options')) {
   const buttons = group.querySelectorAll('button');
   for (const choice of buttons) {
