@@ -6,24 +6,23 @@
 .nv-chapter p,.nv-chapter td,.nv-chapter dd{color:#51574f;line-height:1.6;text-wrap:pretty}
 .nv-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4.3vw,68px);align-items:center;padding-bottom:var(--nev-gap)}
 .nv-context p{font-size:clamp(15px,1.12vw,16px);margin-top:15px}
-.nv-maps{position:relative;isolation:isolate;aspect-ratio:2872/1653;container-type:inline-size}
+.nv-maps{position:relative;isolation:isolate;width:98.9%;margin-bottom:1.1%;aspect-ratio:2872/1787;container-type:inline-size}
 .nv-maps a{display:block;position:absolute;cursor:zoom-in;text-decoration:none}
 .nv-maps a:focus-visible{outline:2px solid var(--nev-blue);outline-offset:3px}
 .nv-maps a>img{display:block;width:100%;height:auto}
 .nv-delta{inset:0 auto auto 0;width:83.25%}
-.nv-place{position:absolute;font:700 max(10px,2.05cqw)/1.12 var(--font-heading);pointer-events:none;color:var(--nv-rust);text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff}
+.nv-place{position:absolute;font:700 max(10px,1.68cqw)/1.12 var(--font-heading);pointer-events:none;color:var(--nv-rust);text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff}
 .nv-jiangsu{left:41.15%;top:31%}
 .nv-anhui{left:26.72%;top:42.57%}
 .nv-shanghai{left:51.11%;top:51.36%}
 .nv-zhejiang{left:41.57%;top:73.27%}
-.nv-mark{position:absolute;left:48.3%;top:60.4%;width:18.63%;mix-blend-mode:multiply;opacity:.82;pointer-events:none}
+.nv-mark{position:absolute;left:48.89%;top:58.34%;width:12.71%;mix-blend-mode:multiply;pointer-events:none}
 .nv-mark img{display:block;width:100%;height:auto}
 .nv-guide,.nv-diagonal{position:absolute;left:49.7%;pointer-events:none;height:1.4px;background:center/100% 100% no-repeat}
-.nv-guide{top:55.65%;width:16.77%;background-image:url(guide.svg)}
-.nv-diagonal{bottom:0;left:66.47%;width:27.1%;transform-origin:left center;transform:rotate(-128.2deg);background-image:url(diagonal.svg)}
-.nv-inset{z-index:1;bottom:0;right:0;width:33.53%;box-shadow:0 1px 8px #203d513d;aspect-ratio:963/733;overflow:hidden}
-.nv-maps .nv-inset>img{height:100%;object-fit:cover;object-position:left center}
-.nv-inset .nv-place{left:44.44%;top:50.5%}
+.nv-guide{top:58.93%;width:15.84%;background-image:url(guide.svg)}
+.nv-diagonal{bottom:0;left:65.53%;width:26.11%;transform-origin:left center;transform:rotate(-127.36deg);background-image:url(diagonal.svg)}
+.nv-inset{z-index:1;top:57.19%;left:65.43%;width:35.62%}
+.nv-inset .nv-place{left:44.77%;top:50.44%}
 .nv-map-pair figcaption{margin-top:-6%;width:62%;font:13px/1.46 var(--font-body);letter-spacing:normal;color:var(--muted);text-wrap:pretty}
 .nv-sources,.nv-flow{border-top:1px solid var(--border);padding-block:var(--nev-gap)}
 .nv-sources table{margin-top:19px;width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
