@@ -22,6 +22,19 @@
 .bs-images a{width:100%;min-width:0}
 .bs-images a:not(:only-child){max-width:205px}
 .bs .emp-explorer{gap:clamp(18px,3vw,40px)}
+/* Show the application viewport in the gallery and the zoom viewer.
+   The original 1179 x 2556 screens start at y=300 below the browser. */
+#bs-mobile .bs-images a{aspect-ratio:1179/2210;background:#fff}
+img[src$="#cc-screen"]{
+  aspect-ratio:1179/2210;
+  object-fit:cover;
+  object-position:50% 86.7052%; /* 300 / (2556 - 2210) */
+}
+/* The park form ends with an incomplete action row under the home indicator. */
+img[src$="/park-details.png#cc-screen"]{
+  aspect-ratio:1179/2158;
+  object-position:50% 75.3769%; /* 300 / (2556 - 2158) */
+}
 #bs-mobile .emp-explorer{display:block}
 #bs-mobile .emp-options{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
 #bs-mobile button{text-align:center}
