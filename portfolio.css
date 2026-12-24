@@ -1,0 +1,130 @@
+/* Shared masthead, image index and reading layout */
+:root{
+  --background:#fff;
+  --foreground:#161616;
+  --surface:#f5f5f4;
+  --muted:#535353;
+  --moss-text:#191919;
+  --border:#dcdcdc;
+  --font-heading:"Inter Variable",Arial,sans-serif;
+  --font-mono:var(--font-body);
+  --page-width:780px;
+  --edge:clamp(20px,4.4vw,58px)
+}
+html{scroll-padding-top:16px}
+body.folio{font-size:14px;line-height:1.72}
+.folio .shell{width:min(var(--page-width),100% - 2 * var(--edge));padding-inline:0;margin-inline:auto}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;border:0}
+.folio a:focus-visible,.folio button:focus-visible{outline:2px solid #444;outline-offset:3px}
+#site-header,#site-header.is-hidden{position:relative;transform:none;border:0;transition:none;background:white}
+.folio .header-inner{height:auto;padding-block:55px 40px;border-bottom:1px solid #222}
+#site-header .brand{display:block;font:350 28px/1.15 var(--font-heading);color:#111;letter-spacing:-.064em;word-spacing:-.11em;text-decoration:none}
+.brand strong{font-weight:760}
+#main-nav{gap:clamp(18px,2vw,30px)}
+#main-nav a,.menu-toggle{font:400 11px/1.55 var(--font-body);letter-spacing:.105em;text-transform:uppercase;color:#666}
+#main-nav a{text-decoration:none;padding-block:6px}
+#main-nav a:is([aria-current],:hover,:focus-visible){color:#090909}
+#main-nav a[aria-current]{font-weight:600}
+.folio .footer{padding-block:21px 40px;border-top:1px solid #222;font-size:12px;gap:14px;color:#444}
+.footer small{font-size:inherit}
+.folio main{margin-bottom:clamp(42px,6vw,80px)}
+.folio.page-home main{margin-top:15px;margin-bottom:44px}
+.folio .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 15px}
+.tile-art{position:relative;overflow:hidden;aspect-ratio:1;background:#f4f4f2}
+.tile-art img{display:block;width:100%;height:100%;object-fit:cover}
+.tile-vacuumorph img{transform:scale(1.27);transform-origin:50% 61%}
+.tile-food-delivery-clusters img{object-position:51% 50%}
+.tile-bentoscope img{object-position:35% center}
+.tile-citizen-cloud img{object-position:46% center}
+.tile-industrial-chain-analysis img{object-position:63% top;transform:scale(1.45);transform-origin:50% 14%;mix-blend-mode:multiply}
+.tile-straysense{background:#f9e4cf}
+.tile-straysense img:first-child{opacity:.28;mix-blend-mode:luminosity}
+.tile-straysense .kitten{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.23);transform-origin:50% 75%}
+.tile-programmable-wooden-networks{display:grid;place-items:center;background:#e8e1d7;color:#393127}
+.wood-notes{font-size:clamp(16px,2.4vw,26px);font-weight:400;letter-spacing:-.045em;line-height:1.18;text-align:center}
+.work-card .work-link h2{font:400 13px/1.45 var(--font-body);text-align:center;margin:7px 0 0;letter-spacing:-.015em;text-wrap:balance;color:#333}
+.work-link:hover h2{text-decoration:underline;text-underline-offset:3px}
+.work-link:hover .tile-art{opacity:.88}
+.catalog .filters{gap:6px 22px;margin:14px 0 19px}
+.catalog .filters button{font-size:12px;min-height:32px;padding:4px 0}
+.catalog .filters button[aria-pressed=true]{font-weight:550}
+.catalog .filters button:hover{color:#111}
+.page-research .section{margin-top:42px;padding:26px 0 0}
+.page-research .section h2,.folio .about-row h2{font-size:16px;font-weight:600;letter-spacing:-.025em}
+.folio .publication-entry{margin-top:16px}
+.folio .publication-entry h3,.folio .experience h3{font:550 15px/1.45 var(--font-heading);letter-spacing:-.018em;margin:5px 0}
+.folio .about-grid{grid-template-columns:1.55fr 1fr;gap:42px;padding-top:22px}
+.folio .about-grid h1,.folio .photo-intro h1{font:600 21px/1.35 var(--font-heading);letter-spacing:-.03em}
+.folio .about-grid p{margin-top:14px;color:#333}
+.folio .portrait img{height:auto}
+.folio .about-sections{margin-top:30px}
+.folio .about-row{gap:24px;grid-template-columns:1fr 2fr;padding-block:24px}
+.folio .about-row p{color:#383838;font-size:14px}
+.folio .about-row .mono{color:#666;font-size:12px;letter-spacing:0}
+.folio .experience+.experience{margin-top:23px}
+.folio .about-row>.publication-entry{margin-top:0}
+#contact a,.folio .publication-entry a{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px}
+.photo-intro{padding:30px 0}
+.photo-intro p{margin-top:8px;color:var(--muted)}
+.page-personal .section{padding-block:26px}
+.page-personal .personal-heading{margin:0}
+.page-personal h2{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.page-personal .personal-heading p{max-width:460px}
+.page-personal .personal-heading p+p{margin-top:8px}
+/* Give grouped figures room while keeping text and navigation compact. */
+.page-case{--page-width:1060px}
+.page-case:has(.project-facts):not(:has(.takeout)){--page-width:800px}
+.page-case main{padding-top:16px;margin-bottom:28px}
+.page-case main .work-intro{padding:6px 0 23px}
+.page-case main .work-intro h1{font:620 clamp(23px,2.1vw,30px)/1.24 var(--font-heading);letter-spacing:-.035em}
+.page-case main .work-intro .summary{color:#494949;font:400 15px/1.55 var(--font-body);margin:6px 0 0;max-width:70ch}
+.page-case .work-cover{width:100%;height:auto;max-height:none;display:block;object-fit:contain;background:transparent}
+.page-case .project-facts{display:grid;grid-template-columns:1fr 1.32fr;align-items:start;gap:30px;padding:24px 0;border-bottom:1px solid var(--border)}
+.page-case .project-facts .work-intro{padding:0}
+.page-case .project-facts .metadata{padding:0;border:0;display:block;margin:0}
+.project-facts .metadata div{display:grid;grid-template-columns:30% minmax(0,1fr);gap:10px}
+.project-facts .metadata div+div{margin-top:6px}
+.page-case .project-facts :is(dt,dd){font-size:13px;line-height:1.55;margin:0;letter-spacing:0}
+.page-case .project-facts dt{color:var(--muted)}
+.page-case .editorial{padding-bottom:0}
+.page-case .editorial-block{margin-block:32px}
+.page-case .editorial-block.prose{max-width:100%;display:grid;grid-template-columns:1fr 1.6fr;column-gap:32px}
+.page-case .editorial-block.prose p{grid-column:2;font-size:14px;color:#343434;line-height:1.75}
+.page-case .editorial-block.prose :is(h2,h3){margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em;font-weight:600}
+.page-case .editorial-block.prose:not(:has(h2,h3)) p{grid-column:1/-1;max-width:70ch;margin-inline:auto}
+.page-case .archive-return{margin-top:24px;font-size:12px}
+.page-case .archive-return a{text-decoration:underline;text-underline-offset:3px}
+.page-case main :is(.cc-study,.bento,.nev-study,.stray-opening,.hubei,.takeout) h2{font-size:clamp(20px,1.75vw,25px);letter-spacing:-.028em;font-weight:570}
+.page-case main :is(.bt-build,.cc-study,.stray-notes,.nv-area,.nv-flow,.nv-sources) h2{font-size:20px}
+.page-case main :is(.bt-build,.bt-workflow,.cc-notes,.stray-notes,.nv-evidence,.nv-context,.hubei .copy) p:not(.mono,.eyebrow){font-size:14px;line-height:1.65;color:#3d3d3d}
+.page-case main .nev-study{--nev-gap:30px}
+.page-case .nv-chapter h3,.page-case .bt-stages h3{font-size:19px}
+.page-case .bt-title .bt-credit{font-size:13px}
+.page-case .bento{--bt-gap:30px}
+@media(max-width:760px){
+  .folio .header-inner{display:flex;flex-direction:column;gap:0;padding:0}
+  .folio .menu-toggle{display:block;text-align:center;width:100%;order:-2;padding:14px 0;border-bottom:1px solid #222;font-size:12px}
+  #main-nav{position:static;order:-1;gap:0;width:100%;border-bottom:1px solid var(--border);padding:10px 0;text-align:center}
+  #main-nav a{padding-block:10px;font-size:12px}
+  #site-header .brand{font-size:clamp(32px,8.9vw,40px);padding:22px 0 28px}
+  .folio .about-grid{grid-template-columns:1.4fr 1fr;gap:22px}
+  .folio .about-row{grid-template-columns:1fr;gap:13px}
+  .folio .work-grid{gap:18px 12px}
+  .folio .footer{padding:18px 0 32px}
+  .page-case .project-facts,.page-case .editorial-block.prose{display:block}
+  .page-case .project-facts .metadata{margin-top:18px}
+  .page-case .editorial-block.prose :is(h2,h3){margin-bottom:12px}
+  .page-case .bt-title .bt-credit{margin-top:11px}
+  .page-case main .work-intro{padding-top:0}
+}
+@media(max-width:650px){
+  .folio .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 9px}
+  .work-card .work-link h2{font-size:12px;line-height:1.35}
+  .catalog .filters{gap:4px 16px;margin:10px 0 16px}
+  .folio .header-inner,.folio .footer{width:calc(100% - 2 * var(--edge))}
+}
+@media(max-width:540px){
+  .folio .about-grid{display:flex;flex-direction:column-reverse;gap:18px}
+  .folio .portrait{width:100%;margin:0}
+  .folio .portrait img{aspect-ratio:auto}
+}
