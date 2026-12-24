@@ -1,0 +1,98 @@
+.bento{
+  --bt-gap:clamp(26px,3.2vw,46px);
+  --bt-small:clamp(10px,1vw,16px);
+  --bt-accent:#356854;
+  max-width:1260px;
+  margin-inline:auto
+}
+.bento [id]{scroll-margin-top:92px}
+.bento .work-intro{padding:30px 0 var(--bt-gap)}
+.bento .back-link{margin-bottom:24px}
+.bt-title{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.bt-title .summary{font-size:clamp(17px,1.55vw,21px);margin-top:10px}
+.bt-credit{text-align:right;font-size:15px}
+.bt-credit .mono,.bt-precedent .mono{font-size:13px;color:var(--bt-accent);margin-top:6px}
+.bento h2,.bento h3{font-size:clamp(21px,1.9vw,26px);line-height:1.18;letter-spacing:-.035em}
+.bento :is(.bt-build,.bt-workflow,.bt-precedent){
+  border-top:1px solid var(--border);
+  padding-block:var(--bt-gap)
+}
+.bento :is(.bt-intro,.bt-workflow,.bt-precedent) p:not(.mono){
+  font-size:clamp(15px,1.1vw,16px);
+  line-height:1.58;
+  color:#50574f;
+  text-wrap:pretty
+}
+.bento :is(h2,h3)+p{margin-top:10px}
+.bento figure{min-width:0}
+.bento figure a{display:block;cursor:zoom-in}
+.bento img{display:block;width:100%;height:auto}
+.bento figcaption,.bento .bt-caption{font:13px/1.45 var(--font-mono);margin-top:8px;color:var(--muted)}
+.bt-build{
+  display:grid;grid-template-columns:1fr 1.68fr 1.05fr;
+  grid-template-areas:"intro make built";
+  gap:clamp(20px,2.35vw,38px);align-items:start
+}
+.bt-intro{grid-area:intro}
+.bt-built{grid-area:built}
+.bt-make{grid-area:make}
+.bt-intro>*+*,.bt-make section+section{margin-top:clamp(20px,2.1vw,32px)}
+.bt-dimensions h3{font-size:17px}
+.bento .bt-dimensions h3+p{margin-top:4px}
+.bt-dimensions figure{margin-top:13px;width:60%;max-width:175px}
+.bt-built figure,.bt-parts,.bt-assembly{margin-top:16px}
+.bt-parts,.bt-assembly{display:grid;gap:var(--bt-small)}
+.bt-parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bt-parts figcaption{text-align:center;color:var(--foreground);margin-top:6px}
+.bt-assembly{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bt-workflow h2{font-size:clamp(29px,3vw,42px);letter-spacing:-.045em}
+.bt-workflow>p,.bt-precedent p{max-width:76ch}
+.bt-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:32px}
+.bt-stages section{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:0}
+.bt-stages h3{display:flex;gap:12px;align-items:baseline;font-size:clamp(19px,1.7vw,24px)}
+.bt-stages h3 span{font:15px var(--font-mono);color:var(--bt-accent)}
+.bt-stages figure{margin-top:18px}
+.bt-precedent{display:grid;grid-template-columns:1fr 2.6fr;gap:var(--bt-gap);border-bottom:1px solid var(--border)}
+.bt-precedent h2{font-size:21px}
+@media(max-width:1100px){
+  .bt-build{grid-template-columns:1.1fr 1.7fr 1.1fr;column-gap:20px}
+  .bento figcaption,.bento .bt-caption{font-size:12px}
+  .bt-dimensions figure{width:55%}
+}
+@media(max-width:1000px){
+  .bt-build{grid-template-columns:minmax(0,1fr) 38%;grid-template-areas:"intro built" "make make";gap:30px var(--bt-gap)}
+  .bt-make{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--bt-gap)}
+  .bt-make section+section{margin-top:0}
+  .bt-assembly{grid-template-columns:repeat(2,minmax(0,1fr));max-width:260px}
+  .bt-parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-intro{max-width:465px}
+  .bt-dimensions figure{max-width:150px}
+  .bt-built figure{max-width:310px}
+  .bt-credit{max-width:275px}
+}
+@media(max-width:760px){
+  .bt-title,.bt-precedent{display:block}
+  .bt-credit{max-width:none;text-align:left;margin-top:15px;font-size:14px}
+  .bt-stages{grid-template-columns:1fr;gap:28px;margin-top:24px}
+  .bt-stages section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-row:auto;column-gap:14px}
+  .bt-stages :is(h3,p){grid-column:1/-1}
+  .bt-precedent>div{margin-top:12px}
+  .bt-make{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:640px){
+  .bt-build{display:block}
+  .bt-intro{max-width:none}
+  .bt-built,.bt-make{margin-top:26px}
+  .bt-dimensions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .bt-dimensions figure{margin:0;width:38%}
+  .bt-built figure{max-width:320px;margin-inline:auto}
+  .bt-built h2{max-width:320px;margin-inline:auto}
+  .bt-make{display:block}
+  .bt-make section+section{margin-top:26px}
+  .bt-assembly{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:500px){
+  .bt-assembly{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-stages section{display:block}
+  .bt-stages figure{margin-top:14px}
+}
