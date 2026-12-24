@@ -37,9 +37,6 @@ body.folio{font-size:14px;line-height:1.72}
 .tile-bentoscope img{object-position:35% center}
 .tile-citizen-cloud img{object-position:46% center}
 .tile-industrial-chain-analysis img{object-position:63% top;transform:scale(1.45);transform-origin:50% 14%;mix-blend-mode:multiply}
-.tile-straysense{background:#f9e4cf}
-.tile-straysense img:first-child{opacity:.28;mix-blend-mode:luminosity}
-.tile-straysense .kitten{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.23);transform-origin:50% 75%}
 .tile-programmable-wooden-networks{display:grid;place-items:center;background:#e8e1d7;color:#393127}
 .wood-notes{font-size:clamp(16px,2.4vw,26px);font-weight:400;letter-spacing:-.045em;line-height:1.18;text-align:center}
 .work-card .work-link h2{font:400 13px/1.45 var(--font-body);text-align:center;margin:7px 0 0;letter-spacing:-.015em;text-wrap:balance;color:#333}
@@ -127,4 +124,161 @@ body.folio{font-size:14px;line-height:1.72}
   .folio .about-grid{display:flex;flex-direction:column-reverse;gap:18px}
   .folio .portrait{width:100%;margin:0}
   .folio .portrait img{aspect-ratio:auto}
+}
+
+/* Photography uses the original charcoal green palette. */
+.page-personal.dark #site-header,.page-personal.dark #main-nav{background:var(--background)}
+.page-personal.dark :is(.header-inner,.footer,.menu-toggle,#main-nav){border-color:var(--border)}
+.page-personal.dark :is(#site-header .brand,#main-nav a:hover,#main-nav a[aria-current],.menu-toggle,.footer a){color:var(--foreground)}
+.page-personal.dark :is(#main-nav a,.footer,.photo-intro p){color:var(--muted)}
+.page-personal.dark :focus-visible{outline-color:var(--foreground)}
+
+/* StraySense: a campus sighting, a profile and a collectible card. */
+.tile-straysense{background:#f7e6d6}
+.tile-straysense img{position:absolute;display:block;max-width:none;height:auto}
+.tile-straysense .ss-map{width:229%;left:-17%;top:-21%;opacity:.8}
+.tile-straysense :is(.ss-phone,.ss-card,.ss-demo){width:35%;top:13%;left:42%;box-shadow:0 2px 9px #4c240c38;border-radius:3% / 1.4%}
+.tile-straysense .ss-card{width:29%;left:66%;top:20%}
+.tile-straysense .ss-cat{width:44%;right:0;bottom:0;filter:drop-shadow(0 3px 3px #61331426)}
+.tile-straysense .ss-demo{display:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .work-link:is(:hover,:focus-visible) .ss-demo{display:block}
+  .work-link:is(:hover,:focus-visible) .ss-phone{visibility:hidden}
+}
+
+/* Project openings: full artwork followed by a compact colophon. */
+body.page-case{--page-width:920px;--reading-gap:clamp(22px,3vw,40px);--border:#dedede}
+body.page-case :is(.header-inner,.footer){width:min(100% - 2 * var(--edge),var(--page-width))}
+body.page-case main{padding-top:15px;margin-bottom:40px}
+.lead-image,.page-case .nev-scene,.page-case .shell>figure:first-child{margin-inline:auto}
+.lead-image>figure,.lead-image>a,.lead-image>a>img{display:block;width:100%;margin:0}
+.lead-image>a>img{height:auto}
+.lead-image .cc-scene{aspect-ratio:2400/1325}
+.lead-image .cc-desktop{width:37%}
+.page-case .lead-image .work-cover{margin:0;width:100%;height:auto;aspect-ratio:auto}
+.page-case .folio-caption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.68fr);gap:var(--reading-gap);padding:26px 0}
+.page-case .folio-caption .work-intro,.page-case .folio-caption .work-intro :is(.bt-title,.nev-title){display:block;padding:0;margin:0}
+.page-case main :is(.folio-caption,.project-facts) h1{font-size:clamp(22px,2vw,27px);font-weight:600;letter-spacing:-.04em;line-height:1.18;text-wrap:balance}
+.page-case main :is(.folio-caption,.project-facts) .summary{font-size:14px;color:#555;line-height:1.55;margin-top:9px;text-wrap:pretty}
+.folio-caption :is(.bt-credit,.nev-date),.folio-caption .bt-credit .mono{font-size:12px;text-align:left;margin:18px 0 0;color:#595959}
+.folio-caption .bt-credit .mono{margin:0}
+.page-case main .folio-notes{display:block;margin:0;max-width:none}
+.page-case main .folio-notes>section{display:block;padding:0;margin:0;border:0}
+.page-case main .folio-notes>section+section{margin-top:16px}
+.page-case main .folio-notes :is(h2,h3){font:600 15px/1.35 var(--font-heading);margin:0 0 6px;letter-spacing:-.02em}
+.page-case main .folio-notes p:not(.mono){font:400 14px/1.6 var(--font-body);margin:0;letter-spacing:0;color:#363636}
+.page-case main .folio-notes p+p:not(.mono){margin-top:6px}
+.page-case main .folio-notes .authors,.page-case main .folio-notes .journal{font-size:12px}
+.page-case main .folio-notes #publication a{font:500 14px/1.4 var(--font-body)}
+.page-case main .folio-notes .nev-counts{display:flex;gap:14px;margin-top:15px}
+.page-case main .folio-notes .nev-counts>div{display:flex;flex-direction:column-reverse;align-items:start;justify-content:end;border:0;padding:0;margin:0;gap:4px}
+.page-case main .folio-notes .nev-counts dd{font-size:24px;line-height:1}
+.page-case main .folio-notes .nev-counts dt{font-size:12px}
+.page-case main .metadata{margin:0;padding-block:16px;gap:14px 20px}
+.page-case main .metadata :is(dt,dd){font:400 12px/1.5 var(--font-body);letter-spacing:0}
+.page-case main .metadata dt{color:#606060;margin:0 0 3px}
+.page-case .project-facts{grid-template-columns:1fr 1.55fr;gap:var(--reading-gap)}
+.page-case main .project-facts .metadata{padding:0}
+.page-case .archive-return{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin:28px 0 0;padding:0;font-size:12px}
+.page-case .archive-return a{text-decoration:none}
+.page-case .archive-return a:hover{text-decoration:underline}
+.page-case .shell>.editorial,.page-case .editorial>.takeout{padding:0;margin-top:0}
+.page-case main .takeout>.opening{margin-block:26px}
+.page-case main .takeout>.pt-credit{padding-block:18px;margin-bottom:0}
+.page-case main :is(.takeout,.hubei,.cc-study,.nev-study,.stray-body,.bento) :is(h2,h3){text-wrap:pretty}
+.page-case main :is(.takeout,.hubei,.cc-study,.nev-study,.stray-body,.bento) h2:not(.folio-notes h2){font-size:clamp(19px,1.75vw,23px);letter-spacing:-.035em;line-height:1.24;font-weight:560}
+.page-case main :is(.copy,.spread,.pair,.emp-intro,.nv-heading,.sg-heading,.ss-title,.sg,.opening,.pt-credit,.emp-block,.cc-row,.takeout>section,.nv-chapter) p:not(.mono,.ss-kicker,.label,.eyebrow,.nv-kicker){font-size:14px;line-height:1.64}
+.page-case main .chapter-list,.page-case main .sequence-bar,.page-case main .chapter-foot{
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px clamp(12px,1.5vw,23px);font:400 12px/1.4 var(--font-body);
+  padding:8px 0;margin:0 0 26px;border:0;border-block:1px solid #aaa;position:static;background:#fff;scroll-margin-top:10px
+}
+.page-case main .chapter-list{margin-top:12px;border-color:#333}
+.page-case main .chapter-foot{border:0;border-bottom:1px solid #aaa;justify-content:space-between;margin-top:16px}
+.page-case main .chapter-foot:empty{display:none}
+.page-case main .chapter-foot [rel=next]{margin-left:auto}
+.page-case main :is(.chapter-list,.chapter-foot,.sequence-bar) :is(button,a){
+  display:inline-block;width:auto;min-width:0;min-height:0;background:none;color:#595959;border:0;padding:7px 0;margin:0;
+  font:inherit;letter-spacing:0;cursor:pointer;text-align:left;text-transform:none;text-decoration:none
+}
+.page-case main :is(.chapter-list,.sequence-bar,.chapter-foot) :is([aria-current], [aria-pressed=true],a:hover,button:hover){
+  text-decoration:underline;text-underline-offset:5px;color:#111
+}
+.page-case main .chapter-list .chapter-all,.page-case main .sequence-bar .sequence-toggle{margin-left:auto;color:#151515}
+.page-case main .sequence-bar{margin:20px 0 16px;gap:6px 16px;border-top:0;padding:0 0 6px;flex-wrap:nowrap}
+.page-case main .sequence-track{display:flex;align-items:center;gap:0 18px;flex-wrap:wrap}
+.page-case main .sequence-bar .sequence-toggle{font-size:12px;flex-shrink:0}
+.page-case main .sequence-bar .sequence-toggle:before{display:inline-block;content:"";margin-right:7px;border:4px solid transparent;border-left:6px solid #222;border-right:none}
+.page-case main .sequence-bar .sequence-toggle[aria-label^="Pause"]:before{width:6px;height:9px;border:0;border-inline:2px solid #222}
+@media screen{body.page-case main [data-offpage],body.page-case main .sequence:not(.auto-frames)>[data-offframe]{display:none!important}}
+@media print{.page-case main :is(.chapter-list,.sequence-bar,.chapter-foot){display:none}}
+.page-case main .chapter-list~:is(.sg,.ss-study,.wf,.sc,.nv-chapter,.emp,.cc-context,.pair,.plate,.takeout>section){margin-top:0;padding-top:0;border-top:0}
+.page-case main .chapter-list~:is(.sg,.ss-study,.wf,.sc,.nv-chapter,.emp,.cc-context,.takeout>section){margin-bottom:26px;padding-bottom:22px}
+.page-case main .sequence{display:block;margin:0}
+.page-case main .bt-stages.sequence section{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;grid-template-rows:auto}
+.page-case main .bt-stages.sequence :is(h3,p){grid-column:1/-1;margin:0}
+.page-case main .bt-stages.sequence figure{margin:8px 0 0}
+.page-case main .bt-build{grid-template-areas:"built intro make";grid-template-columns:1.1fr 1fr 2.2fr;gap:20px}
+.page-case main .bt-build .bt-make{display:block}
+.page-case main .bt-build .bt-make section+section{margin-top:20px}
+.page-case main .bt-build .bt-dimensions{grid-area:intro}
+.page-case main .bt-build .bt-dimensions figure{width:100%}
+.page-case main .bt-build :is(h2,h3){font-size:16px}
+.page-case main .bt-build .bt-assembly{grid-template-columns:repeat(4,1fr);max-width:none}
+.page-case main .bt-build .bt-parts{grid-template-columns:repeat(3,1fr)}
+.page-case main .sequence .field-group{margin:0;padding:0;border:0}
+.page-case main .sg-journey.sequence>section,.page-case main .emp-pairs.sequence>article{display:grid;grid-template-columns:1.16fr 1fr;column-gap:6%;align-content:center;align-items:start;border:0;padding:0}
+.page-case main :is(.sg-journey,.emp-pairs).sequence>*>:first-child{grid-row:1/8;align-self:center}
+.page-case main .sg-journey.sequence h3:before,.page-case main .sg-journey.sequence h3:after{display:none}
+.page-case main .sg-journey.sequence h3,.page-case main .emp-pairs.sequence h4{margin:14px 0 0;padding:0;border:0;font-size:17px}
+.page-case main .sg-journey.sequence,.page-case main .emp-pairs.sequence{padding:0;margin-bottom:22px}
+.page-case main .model-grid.sequence>div{max-width:680px;margin-inline:auto}
+.page-case main .tool-frames .editorial-block{margin:12px 0 22px}
+.page-case main .tool-frames figure img{width:100%;height:auto;max-height:380px;object-fit:contain}
+.page-case main .wood-columns{display:grid;grid-template-columns:1fr 1fr;gap:var(--reading-gap);border-top:1px solid var(--border)}
+.page-case main .wood-columns .editorial-block{display:block}
+.page-case main .wood-columns .editorial-block h2{margin-bottom:10px}
+@media(max-width:800px){
+  .page-case main .bt-build{grid-template-columns:1fr 1fr;grid-template-areas:"built intro" "make make"}
+  .page-case main .bt-build .bt-make{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .page-case main .bt-build .bt-make section+section{margin-top:0}
+}
+@media(max-width:680px){
+  .page-case main .folio-caption,.page-case main .wood-columns{display:block}
+  .page-case main .folio-caption .work-intro{margin-bottom:20px}
+  .folio-caption :is(.bt-credit,.nev-date){margin-top:8px}
+  .page-case main .folio-caption{padding-block:18px}
+  .page-case main .chapter-list{gap:1px 16px;margin-bottom:19px}
+  .page-case main .sg-journey.sequence>section,.page-case main .emp-pairs.sequence>article{display:block}
+  .page-case main .sg-journey.sequence .sg-view{width:75%;margin:auto}
+  .page-case main .bt-build .bt-make{display:block}
+  .page-case main .bt-build .bt-make section+section{margin-top:16px}
+  .page-case main .bt-stages.sequence section{display:block}
+  .page-case main .bt-stages.sequence h3{margin-bottom:8px}
+  .page-case main .bt-stages.sequence figure{margin-top:16px}
+  .page-case main .sequence-bar{margin-top:12px}
+}
+
+/* Align looping frames in one cell so the next section stays still. */
+@media screen {
+  .page-case main .sequence.auto-frames{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0}
+  .page-case main .sequence.auto-frames>*{grid-area:1/1;min-width:0;align-self:start}
+  .page-case main .sequence.auto-frames>[data-offframe]{visibility:hidden;pointer-events:none}
+}
+.page-case main .sg-journey.sequence:before{display:none}
+.page-case main .sg-journey.sequence .sg-view{grid-column:1}
+.page-case main .sg-journey.sequence>section{grid-template-rows:1fr auto auto auto auto 1fr}
+.page-case main .sg-journey.sequence>section h3:first-of-type{grid-row:2;margin:0}
+.page-case main .sg-journey.sequence>section :is(h3,p){grid-column:2}
+.page-case main .sg-journey.sequence>section p:first-of-type{grid-row:3}
+.page-case main .sg-journey.sequence>section h3:nth-of-type(2){grid-row:4}
+.page-case main .sg-journey.sequence>section p:nth-of-type(2){grid-row:5}
+@media(max-width:680px){
+  .page-case main .sg-journey.sequence>section h3:first-of-type{margin-top:16px}
+}
+.page-case main .chapter-list~.pair+.pair{padding-top:23px;border-top:1px solid var(--border)}
+.page-case main .nev-counts>div{min-width:0}
+.page-case main .folio-notes .nev-counts>div{flex-direction:column;align-self:start}
+.page-case main .folio-notes .nev-counts dd{order:-1}
+@media print{
+  .page-case main [data-offframe]{visibility:visible}
 }
