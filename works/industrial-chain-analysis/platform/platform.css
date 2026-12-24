@@ -1,0 +1,39 @@
+.nv-drill{color:var(--nev-blue);text-decoration:underline;text-underline-offset:3px}
+.nv-final section[id]{scroll-margin-top:94px}
+.nv-final figure{mix-blend-mode:normal}
+.nv-final figcaption{font:13px/1.35 var(--font-mono);text-align:center;color:var(--muted);margin-top:9px}
+.nv-final p{margin-top:13px;font-size:clamp(15px,1.1vw,16px)}
+.nv-final p strong{color:var(--foreground);font-weight:600}
+.nv-final .nv-heading h2{text-wrap:pretty}
+.nv-analysis{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(310px,1fr);align-items:center;gap:clamp(22px,3vw,44px)}
+.nv-analysis>figure,.nv-systems figure,.nv-schema figure{mix-blend-mode:multiply}
+.nv-chain-screens,.nv-firm-screens,.nv-firm-detail,.nv-systems{display:grid;align-items:start;gap:clamp(10px,1vw,16px)}
+.nv-chain-screens,.nv-firm-screens,.nv-records,.nv-systems,.nv-schema{margin:22px 0}
+.nv-chain-screens{grid-template-columns:2137fr 1228fr 344fr}
+.nv-firm-screens{grid-template-columns:2195fr 1596fr;align-items:center}
+.nv-firm-detail{grid-template-columns:816fr 748fr;min-width:0}
+.nv-implementation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,4vw,62px)}
+.nv-records{display:grid;gap:20px}
+.nv-records:last-child{margin-bottom:0}
+.nv-systems{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){
+  .nv-analysis{grid-template-columns:minmax(0,1.95fr) minmax(280px,1fr)}
+  .nv-chain-screens figcaption,.nv-firm-screens figcaption{font-size:12px}
+  .nv-firm-screens{grid-template-columns:1fr 1fr}
+  .nv-implementation{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+}
+@media(max-width:900px){
+  .nv-analysis,.nv-implementation{display:block}
+  .nv-analysis>figure{width:min(100%,398px);margin:24px auto 0}
+  .nv-firm-screens{grid-template-columns:2195fr 1596fr}
+  .nv-implementation>section{margin-top:var(--nev-gap);padding-top:var(--nev-gap);border-top:1px solid var(--border)}
+  .nv-records{max-width:620px;margin-inline:auto}
+}
+@media(max-width:660px){
+  .nv-chain-screens{grid-template-columns:1228fr 344fr;row-gap:20px}
+  .nv-chain-screens figure:first-child{grid-column:1/-1}
+  .nv-firm-screens,.nv-systems{grid-template-columns:1fr;gap:20px}
+  .nv-systems figure{width:min(100%,420px);margin:auto}
+  .nv-final .nv-heading h2{font-size:clamp(25px,6.8vw,30px);text-wrap:balance}
+  .nv-final figcaption{font-size:12px}
+}
